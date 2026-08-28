@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ameri-Cans × VirtualBell Operations Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        aside {
+            width: 280px;
+            background: var(--primary);
+            color: #fff;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .brand-logos {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .brand-logos span {
+            color: #60a5fa;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .sidebar-menu {
+            padding: 20px 12px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu li a:hover, .sidebar-menu li a.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .sidebar-menu li a i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            background: rgba(0,0,0,0.2);
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 40px;
+            max-width: calc(100vw - 280px);
+        }
+
+        /* HEADER BANNER */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 48px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+            margin-bottom: 36px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -50px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .hero-banner p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            font-weight: 400;
+        }
+
+        /* SEARCH BAR */
+        .search-container {
+            margin: 24px 0 36px 0;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 18px 24px 18px 56px;
+            font-size: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* SECTION HEADINGS */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* GRID SYSTEM */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #eff6ff;
+            color: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #f1f5f9;
+            color: var(--primary);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+
+        .card-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* SCENARIO PILLS ("WHAT DO I DO IF...?") */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .scenario-pill {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .scenario-pill:hover {
+            border-color: var(--accent);
+            background: #f8fafc;
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(37,99,235,0.05);
+        }
+
+        .scenario-pill i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* TABLES */
+        .table-wrapper {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.critical { background: #fee2e2; color: var(--danger); }
+        .badge.high { background: #fef3c7; color: var(--warning); }
+        .badge.medium { background: #e0f2fe; color: var(--accent); }
+        .badge.low { background: #d1fae5; color: var(--success); }
+
+        /* STEP-BY-STEP PROCESS FLOW */
+        .sop-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .sop-header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .sop-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .sop-meta {
+            display: flex;
+            gap: 16px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .step-item:hover {
+            border-color: #cbd5e1;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .step-content p {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        /* WARNING / TIP BOXES */
+        .callout {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 0.9rem;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .callout.warning {
+            background: #fef2f2;
+            border-left: 4px solid var(--danger);
+            color: #991b1b;
+        }
+
+        .callout.tip {
+            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            color: #166534;
+        }
+
+        .callout i {
+            font-size: 1.1rem;
+            margin-top: 2px;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer strong {
+            color: var(--primary);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media(max-width: 900px) {
+            aside { width: 70px; }
+            aside .brand-logos, aside .sidebar-menu span, aside .sidebar-footer { display: none; }
+            main { margin-left: 70px; max-width: calc(100vw - 70px); padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div>
+            <div class="sidebar-header">
+                <div class="brand-logos">
+                    Ameri-Cans × VB
+                    <span>Operations Hub</span>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#home" class="active"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                <li><a href="#daily-ops"><i class="fa-solid fa-calendar-day"></i> <span>Daily Operations</span></a></li>
+                <li><a href="#sop-library"><i class="fa-solid fa-book-bookmark"></i> <span>SOP Library</span></a></li>
+                <li><a href="#call-handling"><i class="fa-solid fa-headset"></i> <span>Call Handling</span></a></li>
+                <li><a href="#emergency"><i class="fa-solid fa-triangle-exclamation"></i> <span>Emergency</span></a></li>
+                <li><a href="#communication"><i class="fa-solid fa-envelope"></i> <span>Communication</span></a></li>
+                <li><a href="#client-ops"><i class="fa-solid fa-briefcase"></i> <span>Client Operations</span></a></li>
+                <li><a href="#systems"><i class="fa-solid fa-laptop-code"></i> <span>Systems</span></a></li>
+                <li><a href="#incidents"><i class="fa-solid fa-clipboard-list"></i> <span>Incidents</span></a></li>
+                <li><a href="#training"><i class="fa-solid fa-graduation-cap"></i> <span>New Team Member</span></a></li>
+                <li><a href="#team-lead"><i class="fa-solid fa-shield-halved"></i> <span>Team Lead Section</span></a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            v2.4 Live Portal<br>VirtualBell Outsourcing
+        </div>
+    </aside>
+
+    <main id="home">
+        
+        <div class="hero-banner">
+            <h1>Ameri-Cans × VirtualBell Operations Hub</h1>
+            <p>Your daily guide to processes, procedures, and client operations. Built for fast navigation, precise execution, and smooth daily handovers.</p>
+        </div>
+
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="globalSearch" placeholder="Search SOPs, emergency guidelines, ServiceCore steps, or scenarios (e.g. 'missed call', 'emergency', 'delivery')...">
+        </div>
+
+        <div class="section-header">
+            <h2><i class="fa-solid fa-compass" style="color:var(--accent);"></i> Core Operational Modules</h2>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card" style="animation-delay: 0.1s;">
+                <div class="card-icon"><i class="fa-solid fa-sunrise"></i></div>
+                <h3>Start of Shift</h3>
+                <p>What to check and do when starting your shift, logging into Dialpad, and testing equipment.</p>
+                <a href="#daily-ops" class="card-btn">Open Module <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card" style="animation-delay: 0.2s;">
+                <div class="card-icon"><i class="fa-solid fa-list-check"></i></div>
+                <h3>Daily Operations</h3>
+                <p>Chronological workflow from reviewing assigned items to documentation and endorsements.</p>
+                <a href="#daily-ops" class="card-btn">Open Module <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card" style="animation-delay: 0.3s;" id="call-handling">
+                <div class="card-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                <h3>Call Handling</h3>
+                <p>Incoming and outgoing call scripts, categorization rules, and data collection standards.</p>
+                <a href="#call-handling-sop" class="card-btn">View SOP <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card" style="animation-delay: 0.4s;" id="emergency">
+                <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3>Emergency Procedures</h3>
+                <p>Immediate actions when urgent safety or operational site emergencies occur.</p>
+                <a href="#emergency-sop" class="card-btn">View SOP <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card" style="animation-delay: 0.5s;" id="communication">
+                <div class="card-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                <h3>Email & Communication</h3>
+                <p>How to handle customer emails, Web Order Links, and internal team chat routing.</p>
+                <a href="#web-order-sop" class="card-btn">View SOP <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card" style="animation-delay: 0.6s;" id="client-ops">
+                <div class="card-icon"><i class="fa-solid fa-building-user"></i></div>
+                <h3>Client Operations</h3>
+                <p>Weekend rush orders, fee brackets, and customer drop-off requests.</p>
+                <a href="#rush-order-sop" class="card-btn">View SOP <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card" style="animation-delay: 0.7s;" id="systems">
+                <div class="card-icon"><i class="fa-solid fa-laptop"></i></div>
+                <h3>ServiceCore & Systems</h3>
+                <p>Step-by-step instructions for navigating Dialpad, tracking tickets, and system logs.</p>
+                <a href="#dialpad-sop" class="card-btn">View SOP <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card" style="animation-delay: 0.8s;" id="incidents">
+                <div class="card-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                <h3>Incidents & Inquiries</h3>
+                <p>What to do when a call is missed or a caller inquires about job opportunities.</p>
+                <a href="#hr-inquiries-sop" class="card-btn">View SOP <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2><i class="fa-solid fa-circle-question" style="color:var(--accent);"></i> What Do I Do If...? (Scenario-Based Guide)</h2>
+        </div>
+        <div class="scenario-grid">
+            <a href="#emergency-sop" class="scenario-pill"><span>I received an emergency call.</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#incidents" class="scenario-pill"><span>I missed a customer call.</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#rush-order-sop" class="scenario-pill"><span>A customer is requesting an urgent delivery.</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#sop-library" class="scenario-pill"><span>I don't know how to handle the request.</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#emergency-sop" class="scenario-pill"><span>I need to escalate an issue.</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#web-order-sop" class="scenario-pill"><span>I received an important email.</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#daily-ops" class="scenario-pill"><span>I need to endorse something to the next shift.</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#systems" class="scenario-pill"><span>ServiceCore does not show info I need.</span> <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+
+        <div class="section-header" id="daily-ops">
+            <h2><i class="fa-solid fa-calendar-day" style="color:var(--accent);"></i> Daily Operations Workflow</h2>
+        </div>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon"><span style="font-weight:800; font-size:1.2rem;">01</span></div>
+                <h3>Start of Shift</h3>
+                <p>Log into Dialpad, set status to Available, test audio and ensure VBA line is active.</p>
+                <a href="#dialpad-sop" class="card-btn">Open Step <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card">
+                <div class="card-icon"><span style="font-weight:800; font-size:1.2rem;">02</span></div>
+                <h3>Check Communications</h3>
+                <p>Review Team chat, After Hours Dispatch channels, and incoming Web Order emails.</p>
+                <a href="#web-order-sop" class="card-btn">Open Step <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card">
+                <div class="card-icon"><span style="font-weight:800; font-size:1.2rem;">03</span></div>
+                <h3>Review Assigned Items</h3>
+                <p>Check pending tickets, active schedules, and outstanding customer requests.</p>
+                <a href="#call-handling-sop" class="card-btn">Open Step <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="card">
+                <div class="card-icon"><span style="font-weight:800; font-size:1.2rem;">04</span></div>
+                <h3>Handle Customer Requests</h3>
+                <p>Answer inbound calls using mandatory opening scripts and gather site information.</p>
+                <a href="#call-handling-sop" class="card-btn">Open Step <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="section-header" id="sop-library">
+            <h2><i class="fa-solid fa-book-bookmark" style="color:var(--accent);"></i> Complete SOP Library</h2>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Process Name</th>
+                        <th>Category</th>
+                        <th>When to Use</th>
+                        <th>Priority</th>
+                        <th>Est. Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Call Handling Procedures</strong></td>
+                        <td>Call Handling</td>
+                        <td>All incoming customer calls</td>
+                        <td><span class="badge high">High</span></td>
+                        <td>3 mins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Emergency Escalation Protocol</strong></td>
+                        <td>Emergency</td>
+                        <td>Safety risks, overflowing toilets, urgent service breaks</td>
+                        <td><span class="badge critical">Critical</span></td>
+                        <td>4 mins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Weekend Rush Order Process</strong></td>
+                        <td>Client Operations</td>
+                        <td>Urgent weekend or next-day equipment requests</td>
+                        <td><span class="badge high">High</span></td>
+                        <td>4 mins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Web Order & After-Hours Guidelines</strong></td>
+                        <td>Systems / Email</td>
+                        <td>Processing emails with Web Order Links</td>
+                        <td><span class="badge high">High</span></td>
+                        <td>3 mins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dialpad Setup & Management</strong></td>
+                        <td>Systems</td>
+                        <td>Starting shift and fixing audio/routing issues</td>
+                        <td><span class="badge high">High</span></td>
+                        <td>3 mins</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Job Opportunity Inquiries</strong></td>
+                        <td>HR / Inquiries</td>
+                        <td>Callers asking about employment at Ameri-Cans</td>
+                        <td><span class="badge low">Low</span></td>
+                        <td>2 mins</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sop-box" id="call-handling-sop">
+            <div class="sop-header">
+                <h3>SOP: Call Handling Procedures</h3>
+                <div class="sop-meta">
+                    <span><i class="fa-solid fa-folder"></i> Call Handling</span>
+                    <span><i class="fa-solid fa-clock"></i> 3 mins read</span>
+                    <span><i class="fa-solid fa-signal"></i> Priority: High</span>
+                </div>
+            </div>
+            <p><strong>Quick Summary:</strong> Standardized scripts and workflows for handling all incoming Ameri-Cans calls, distinguishing between routine inquiries, job applicants, and site emergencies.</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Initial Call Opening Script</h4>
+                        <p>Answer the call using the mandatory greeting:</p>
+                        <p><em>"Thank you for calling AMERI-CANS, this is [Your Name], how can I assist you today?"</em></p>
+                        <p>If the client states an issue or order, follow up with:</p>
+                        <p><em>"I can help with that. May I get a few quick details so we can assist you right away?"</em></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Determine Call Type & Emergency Check</h4>
+                        <p>Listen to the caller's need to categorize as Emergency, Non-Emergency, or Inquiry.</p>
+                        <div class="callout warning">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <div><strong>Decision Point:</strong> Is it an existing client with an emergency (safety/operational impact) or a large order? <br><strong>YES →</strong> Proceed to Emergency Escalation Protocol. <br><strong>NO →</strong> Continue standard non-emergency collection.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Gather Required Details</h4>
+                        <p>Collect customer data (company name, name, billing email/phone/address) and site details (site type, hours, address, sales tax, site POCs, site notes, map) along with rental information (PO number, inventory, services, delivery date, rates, invoices).</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Closing Script</h4>
+                        <p>Deliver the mandatory closing before disconnecting:</p>
+                        <p><em>"Thank you for calling AMERI-CANS. We appreciate your business and we're here whenever you need us. Have a great day!"</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout warning">
+                <i class="fa-solid fa-ban"></i>
+                <div><strong>DO NOT:</strong> Never promise immediate hiring for HR inquiries, and never leave an emergency caller without initiating the escalation chain.</div>
+            </div>
+        </div>
+
+        <div class="sop-box" id="emergency-sop">
+            <div class="sop-header">
+                <h3>SOP: Emergency Escalation Protocol</h3>
+                <div class="sop-meta">
+                    <span><i class="fa-solid fa-folder"></i> Emergency</span>
+                    <span><i class="fa-solid fa-clock"></i> 4 mins read</span>
+                    <span><i class="fa-solid fa-signal"></i> Priority: Critical</span>
+                </div>
+            </div>
+            <p><strong>Quick Summary:</strong> Step-by-step instructions for reporting critical field issues, safety risks, and severe service interruptions to the correct Operations Monitor.</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Identify Emergency Criteria</h4>
+                        <p>Confirm the issue matches emergency definitions: overflowing toilet on job site, leaking/malfunctioning restroom trailer, broken HVAC on SeaCan/trailer, clogged unit on active site, same-day delivery request from existing client, large order (10+ units) within 24 hours, security access problems, or VIP site calls.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Check Operations Shared Calendar</h4>
+                        <p>Open the calendar to identify the active Ops Monitor on duty and check contact numbers.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Execute Phone Escalation Chain</h4>
+                        <p>Call contacts sequentially until a response is secured:</p>
+                        <p>1. <strong>Ops Monitor on duty</strong> (Check Calendar) $\rightarrow$ IF NO ANSWER, call <strong>Charlie (BOM)</strong> at <code>571-540-2492</code>.<br>
+                           2. IF NO ANSWER, call <strong>John Charlton</strong> at <code>703-991-1139</code>.<br>
+                           3. IF NO ANSWER, call <strong>Samuel Nealy</strong> at <code>703-994-4330</code> (Last Resort).</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Send Follow-up Email</h4>
+                        <p>Email the Ops team with full details of the emergency, caller contact info, and site address.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout warning">
+                <i class="fa-solid fa-ban"></i>
+                <div><strong>DO NOT:</strong> Never skip tiers in the escalation chain unless the designated contact is unreachable, and never fail to log emergency call recordings.</div>
+            </div>
+        </div>
+
+        <div class="sop-box" id="web-order-sop">
+            <div class="sop-header">
+                <h3>SOP: Web Order & After-Hours Guidelines</h3>
+                <div class="sop-meta">
+                    <span><i class="fa-solid fa-folder"></i> Systems / Email</span>
+                    <span><i class="fa-solid fa-clock"></i> 3 mins read</span>
+                    <span><i class="fa-solid fa-signal"></i> Priority: High</span>
+                </div>
+            </div>
+            <p><strong>Quick Summary:</strong> How to process incoming Web Order Links from Microsoft Teams and route them correctly to Operations Monitors and the orders team.</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Open the Web Order Link</h4>
+                        <p>Click the link in the email, which routes to the Routing GC in Microsoft Teams.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Handle Missing Information</h4>
+                        <p>If data is missing (e.g., unit count), call the customer to confirm. If unreachable, <strong>do not hold the order</strong>; proceed with available data and note missing items.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Capture Evidence & Route to Operations</h4>
+                        <p>Take clear screenshots of all order details. Email the assigned regional Ops Monitor with all details and screenshots, with a CC to <code>order@ameri-cans.com</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sop-box" id="rush-order-sop">
+            <div class="sop-header">
+                <h3>SOP: Weekend Rush Order Process</h3>
+                <div class="sop-meta">
+                    <span><i class="fa-solid fa-folder"></i> Client Operations</span>
+                    <span><i class="fa-solid fa-clock"></i> 4 mins read</span>
+                    <span><i class="fa-solid fa-signal"></i> Priority: High</span>
+                </div>
+            </div>
+            <p><strong>Quick Summary:</strong> Guidelines for capturing, pricing, and dispatching urgent weekend and next-day equipment requests while applying the mandatory Quick Response Fee (QRF).</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Confirm Unit Count & QRF Fee</h4>
+                        <p>Ask for the number of units and delivery date, then apply the corresponding QRF fee bracket:</p>
+                        <p>• 1–5 units $\rightarrow$ $250 QRF<br>• 6–10 units $\rightarrow$ $350 QRF<br>• 11–20 units $\rightarrow$ $555 QRF</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Elevate & Dispatch</h4>
+                        <p>Forward completed form via email and Teams chat (After Hours Dispatch). Subject line: <code>Weekend Rush Order - [Client Name / # of Units / Drop-off Date]</code>. Send confirmed details to <code>orders@ameri-cans.com</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout warning">
+                <i class="fa-solid fa-ban"></i>
+                <div><strong>DO NOT:</strong> Never waive the Quick Response Fee without explicit management approval.</div>
+            </div>
+        </div>
+
+        <div class="sop-box" id="dialpad-sop">
+            <div class="sop-header">
+                <h3>SOP: Dialpad Setup & Management</h3>
+                <div class="sop-meta">
+                    <span><i class="fa-solid fa-folder"></i> Systems</span>
+                    <span><i class="fa-solid fa-clock"></i> 3 mins read</span>
+                    <span><i class="fa-solid fa-signal"></i> Priority: High</span>
+                </div>
+            </div>
+            <p><strong>Quick Summary:</strong> Essential steps to configure Dialpad, maintain active status, handle calls, and retrieve recordings for documentation.</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Log In & Set Status</h4>
+                        <p>Go to <code>dialpad.com</code> or open the app. Sign in using assigned credentials. Set status to <strong>Available</strong> (green light active), and ensure the VBA line toggle is turned <strong>Active</strong>.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Log Every Call</h4>
+                        <p>Answer with the mandatory script, capture details, and log every entry into the Call Log Tracker with caller name, phone number, email, date/time, summary, and action taken.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sop-box" id="hr-inquiries-sop">
+            <div class="sop-header">
+                <h3>SOP: Job Opportunity Inquiries</h3>
+                <div class="sop-meta">
+                    <span><i class="fa-solid fa-folder"></i> HR / Inquiries</span>
+                    <span><i class="fa-solid fa-clock"></i> 2 mins read</span>
+                    <span><i class="fa-solid fa-signal"></i> Priority: Low</span>
+                </div>
+            </div>
+            <p><strong>Quick Summary:</strong> How to properly log and forward employment inquiries to the Human Resources department.</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Greet & Collect Details</h4>
+                        <p>Use standard greeting and record first and last name, phone number, email address, and reason for call.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Forward to HR</h4>
+                        <p>Email details to HR with subject line: <code>Job Opportunity Inquiry - [Caller's Name]</code>.<br>Primary HR: Sdenka Flores Cabrera (<code>Sflores@ameri-cans.com</code>), Carina Camp (<code>CCamp@ameri-cans.com</code>).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" id="training">
+            <h2><i class="fa-solid fa-graduation-cap" style="color:var(--accent);"></i> New Team Member Onboarding Journey</h2>
+        </div>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+                <h3>1. Start Here</h3>
+                <p>Familiarize yourself with this Operations Hub portal layout and quick navigation links.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+                <h3>2. Learn the Client</h3>
+                <p>Review Ameri-Cans brand values, service offerings, and regional service yards.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-headset"></i></div>
+                <h3>3. Systems & Call Handling</h3>
+                <p>Set up Dialpad, test audio routing, and master opening scripts and data fields.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-shield-cat"></i></div>
+                <h3>4. Emergencies & Escalation</h3>
+                <p>Memorize the Emergency Escalation Protocol and notification roster tiers.</p>
+            </div>
+        </div>
+
+        <div class="section-header" id="team-lead">
+            <h2><i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i> Team Lead Restricted Section</h2>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--primary);">
+            <h3><i class="fa-solid fa-lock"></i> Management & Supervisory Resources</h3>
+            <p>Access coaching resources for agent tone and script adherence, common mistakes (missed CCs on orders, skipped escalation tiers), monthly QA benchmarks, advanced VIP escalation guidelines, and process change logs.</p>
+            <div class="callout tip" style="margin-bottom: 0;">
+                <i class="fa-solid fa-circle-info"></i>
+                <div><strong>Status:</strong> Authorized Team Lead access required for schedule publishing and QA audits.</div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Ameri-Cans</strong> × <strong>VirtualBell Outsourcing</strong></p>
+            <p>Internal Operations Resource • Keep this information updated and follow the latest approved SOP.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('globalSearch');
+        searchInput.addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase();
+            const boxes = document.querySelectorAll('.sop-box, .card');
+            
+            boxes.forEach(box => {
+                const text = box.textContent.toLowerCase();
+                if(text.includes(term) || term === '') {
+                    box.style.display = '';
+                } else {
+                    box.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
